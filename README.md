@@ -1,5 +1,3 @@
-# telegram-customer-service-qa-ai
-Self-hosted Telegram customer service quality assurance, behavioural analytics, KPI monitoring and AI knowledge automation platform built with Python, FastAPI, SQLite and Ollama.
 # Telegram Customer Service QA & AI
 
 **v3.0.0** · Self-hosted customer service analytics and approved institutional knowledge automation for Python backends on Linux VPS.

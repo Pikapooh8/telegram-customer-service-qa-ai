@@ -1,0 +1,20 @@
+# Separate QA subdomain. Replace name/cert paths and port; do not overwrite existing virtual host.
+server {
+    listen 443 ssl;
+    server_name qa.example.com;
+    ssl_certificate /etc/letsencrypt/live/qa.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/qa.example.com/privkey.pem;
+    client_max_body_size 32k;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+    location = / { return 302 /qa; }
+    location = /qa { proxy_pass http://127.0.0.1:8502; }
+    location /v3/ {
+        proxy_pass http://127.0.0.1:8502;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization $http_authorization;
+        proxy_read_timeout 75s;
+    }
+    location / { return 404; }
+}
